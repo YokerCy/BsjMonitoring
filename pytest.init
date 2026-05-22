@@ -1,0 +1,6 @@
+[pytest]
+testpaths = ./scripts
+addopts = --html=report/report.html --self-contained-html
+python_files = test*.py
+python_classes = Test*
+python_functions = test*
