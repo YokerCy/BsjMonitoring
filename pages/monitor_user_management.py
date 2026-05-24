@@ -1,17 +1,14 @@
+from time import sleep
+
 import pages
 
-from common.random_eleven_phone_num import randomElevenPhoneNum
+
 from common.base_page import BasePage
 from selenium.webdriver.common.action_chains import ActionChains
 from common.get_driver_util import GetDriverUtil
 
 class MonitorUserManagement(BasePage):
-    # 用户手机号码
-    global_phone_number = randomElevenPhoneNum.generate_phone_number()
 
-    # 点击监控模块
-    def click_monitor_model(self):
-        self.click(pages.click_monitor_model)
 
     # 点击添加用户按钮
     def click_add_user(self):
@@ -31,12 +28,11 @@ class MonitorUserManagement(BasePage):
 
     #鼠标悬停点击修改按钮
     def hover_user_name_element(self):
-        self.hover(pages.hover_user_name_element)
-        self.click(pages.hover_edit_user_botton)
+        self.hover_and_click(pages.hover_user_name_element, pages.hover_edit_user_botton, 60)
 
     # 创建用户
     def create_user(self, test_user_name, test_user_password):
-        self.click_monitor_model()
+        sleep(2)
         self.click_add_user()
         self.input_user_name(test_user_name)
         self.input_user_password(test_user_password)
